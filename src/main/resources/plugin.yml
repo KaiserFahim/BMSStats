@@ -1,0 +1,16 @@
+name: BMSStats
+version: '1.2.4'
+main: com.bms.stats.BMSStats
+api-version: '1.20'
+description: Read-only. Sends public leaderboard stats of this server to the BMS website.
+authors: [BMS]
+softdepend: [LuckPerms, Vault, Essentials, PixelProfiler]
+commands:
+  bmsstats:
+    description: Send stats now, reload the config, or show the last result.
+    usage: /bmsstats <now|reload|status>
+    permission: bmsstats.admin
+permissions:
+  bmsstats.admin:
+    description: Use /bmsstats
+    default: op

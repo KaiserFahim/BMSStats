@@ -1,0 +1,26 @@
+enabled: true
+season: s5
+site-url: https://bms-store.addj4321.workers.dev
+secret: REDACTED_CONFIGURE_LOCALLY
+interval-minutes: 5
+owned-items: true
+public-currencies:
+- shard
+skins-per-run: 400
+track-bosses: true
+bosses:
+  toro_knight_horse: Soul Knight
+  mega_warden: Mega Warden
+  herobrine: Herobrine
+  toro_wither: Toro Wither
+  ravagerfallen: Fallen Devastator
+  Celestial_Thunderlord: Celestial Thunderlord
+dungeons:
+  hellz: Hellz
+  shaldornkeep: Shaldorn Keep
+  snowcloak: Snowcloak
+dungeon-boss-health: 400
+custom-ores:
+  mythril: Mythril
+  silver: Silver
+  malachite: Malachite

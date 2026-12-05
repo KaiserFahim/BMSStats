@@ -1,0 +1,54 @@
+# ========================================================
+# BMSStats 1.x - config.yml
+# Read-only: this plugin only READS other plugins' data and sends a public
+# leaderboard summary to the BMS website. It never changes game data.
+# ========================================================
+enabled: true
+
+# Which website season this server is.
+#   BMS New      (panel 6ad8c248) -> s5
+#   BMS_CURRENT  (panel 13984025) -> s4
+season: "s5"
+
+# The BMS store Worker (no trailing slash).
+site-url: "https://bms-store.addj4321.workers.dev"
+
+# Must exactly match the GAME_STATS_SECRET secret on the Cloudflare Worker.
+secret: "REPLACE_WITH_GAME_STATS_SECRET"
+
+# How often to send (minutes). 5 is a good start.
+interval-minutes: 5
+
+# Show which store items (name tags, colours, pets, mounts, cosmetics) a player owns.
+owned-items: true
+
+# Special currencies that may be shown publicly (besides normal money).
+public-currencies:
+  - shard
+
+# Upload at most this many new or changed skins per run (spreads the first upload out).
+skins-per-run: 400
+
+# Count boss kills, Mythic Dungeon clears, custom ores, crops, custom enchants and forged gear
+# from now on (S5). Nothing else on the server stores them.
+track-bosses: true
+# MythicMobs internal mob name -> name shown on the website
+bosses:
+  toro_knight_horse: "Soul Knight"
+  mega_warden: "Mega Warden"
+  herobrine: "Herobrine"
+  toro_wither: "Toro Wither"
+  ravagerfallen: "Fallen Devastator"
+  Celestial_Thunderlord: "Celestial Thunderlord"
+# Part of the dungeon world's name -> dungeon name shown on the website
+dungeons:
+  hellz: "Hellz"
+  shaldornkeep: "Shaldorn Keep"
+  snowcloak: "Snowcloak"
+# A mob inside a dungeon counts as a dungeon boss from this much max health.
+dungeon-boss-health: 400
+# Part of the ItemsAdder block id -> ore name shown on the website (also used to spot forged gear)
+custom-ores:
+  mythril: "Mythril"
+  silver: "Silver"
+  malachite: "Malachite"

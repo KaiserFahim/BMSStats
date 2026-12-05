@@ -1,0 +1,39 @@
+{
+  "name": "BMSStats",
+  "repo": "BMSStats",
+  "version": "1.2.4",
+  "live": true,
+  "artifact": "artifacts/BMSStats-1.2.4.jar",
+  "sha256": "c3b698f39ed965624f255de3a1f1d79cdb9a43c2809318aaf76f5d9a76de0012",
+  "source_root": "G:/BMS-Claude/BMSWebsitev2/stats-plugin",
+  "source_files": [
+    {
+      "class": "com/bms/stats/BMSStats",
+      "source": "G:\\BMS-Claude\\BMSWebsitev2\\stats-plugin\\src\\main\\java\\com\\bms\\stats\\BMSStats.java",
+      "sha256": "28906d13abb4654f66046c02fcd4330f17e90f67bcf631514366cb6862ae803a",
+      "alternatives": []
+    },
+    {
+      "class": "com/bms/stats/Board",
+      "source": "G:\\BMS-Claude\\BMSWebsitev2\\stats-plugin\\src\\main\\java\\com\\bms\\stats\\Board.java",
+      "sha256": "9b34b2663c5481d52801a5e90dd9dc7b8b13115b952f4e3578829f5ae336b9b7",
+      "alternatives": []
+    },
+    {
+      "class": "com/bms/stats/BossTracker",
+      "source": "G:\\BMS-Claude\\BMSWebsitev2\\stats-plugin\\src\\main\\java\\com\\bms\\stats\\BossTracker.java",
+      "sha256": "6790f7067d0745fda4b040a5d33f3245b2a69949554c2e96b4717e5f5a926972",
+      "alternatives": []
+    },
+    {
+      "class": "com/bms/stats/Exporter",
+      "source": "G:\\BMS-Claude\\BMSWebsitev2\\stats-plugin\\src\\main\\java\\com\\bms\\stats\\Exporter.java",
+      "sha256": "81a8c842247a7b1474ffa77de652bd9ae7afaa64c8e7582bc3cbf5a69d929661",
+      "alternatives": []
+    }
+  ],
+  "classes_without_located_source": [],
+  "matching_local_jars": [],
+  "source_build_match": "not rebuilt; exact server artifact archived separately",
+  "binary_omitted_secret_files": []
+}
