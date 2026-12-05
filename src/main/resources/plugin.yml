@@ -1,5 +1,5 @@
 name: BMSStats
-version: '1.2.4'
+version: '${project.version}'
 main: com.bms.stats.BMSStats
 api-version: '1.20'
 description: Read-only. Sends public leaderboard stats of this server to the BMS website.

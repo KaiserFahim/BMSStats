@@ -1,74 +1,42 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.bms.stats;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/** One leaderboard: a category description plus key -> value (key = player UUID or team id). */
 final class Board {
-    final String id;
-    final String group;
-    final String label;
-    final String desc;
-    final String unit;
-    final String sort;
-    final String sub;
+    final String id, group, label, desc, unit, sort, sub;
     final boolean team;
-    final Map<String, double[]> rows = new LinkedHashMap<String, double[]>();
+    /** key -> {value, sub value or NaN} */
+    final Map<String, double[]> rows = new LinkedHashMap<>();
 
     Board(String id, String group, String label, String desc, String unit, String sort, String sub, boolean team) {
-        this.id = id;
-        this.group = group;
-        this.label = label;
-        this.desc = desc;
-        this.unit = unit;
-        this.sort = sort;
-        this.sub = sub;
-        this.team = team;
+        this.id = id; this.group = group; this.label = label; this.desc = desc; this.unit = unit; this.sort = sort; this.sub = sub; this.team = team;
     }
 
-    void put(String key, double v2) {
-        this.put(key, v2, Double.NaN);
+    void put(String key, double v) { put(key, v, Double.NaN); }
+
+    void put(String key, double v, double subValue) {
+        if (key == null || Double.isNaN(v) || Double.isInfinite(v)) return;
+        rows.put(key, new double[]{v, subValue});
     }
 
-    void put(String key, double v2, double subValue) {
-        if (key == null || Double.isNaN(v2) || Double.isInfinite(v2)) {
-            return;
-        }
-        this.rows.put(key, new double[]{v2, subValue});
+    /** Adds to the value already stored (for totals across rows/matches). */
+    void add(String key, double v) {
+        if (key == null || Double.isNaN(v) || Double.isInfinite(v)) return;
+        double[] cur = rows.get(key);
+        if (cur == null) rows.put(key, new double[]{v, Double.NaN}); else cur[0] += v;
     }
 
-    void add(String key, double v2) {
-        if (key == null || Double.isNaN(v2) || Double.isInfinite(v2)) {
-            return;
-        }
-        double[] cur = this.rows.get(key);
-        if (cur == null) {
-            this.rows.put(key, new double[]{v2, Double.NaN});
-        } else {
-            cur[0] = cur[0] + v2;
-        }
+    void max(String key, double v) {
+        if (key == null || Double.isNaN(v) || Double.isInfinite(v)) return;
+        double[] cur = rows.get(key);
+        if (cur == null || v > cur[0]) rows.put(key, new double[]{v, Double.NaN});
     }
 
-    void max(String key, double v2) {
-        if (key == null || Double.isNaN(v2) || Double.isInfinite(v2)) {
-            return;
-        }
-        double[] cur = this.rows.get(key);
-        if (cur == null || v2 > cur[0]) {
-            this.rows.put(key, new double[]{v2, Double.NaN});
-        }
-    }
-
-    void min(String key, double v2) {
-        if (key == null || Double.isNaN(v2) || Double.isInfinite(v2)) {
-            return;
-        }
-        double[] cur = this.rows.get(key);
-        if (cur == null || v2 < cur[0]) {
-            this.rows.put(key, new double[]{v2, Double.NaN});
-        }
+    void min(String key, double v) {
+        if (key == null || Double.isNaN(v) || Double.isInfinite(v)) return;
+        double[] cur = rows.get(key);
+        if (cur == null || v < cur[0]) rows.put(key, new double[]{v, Double.NaN});
     }
 }
-

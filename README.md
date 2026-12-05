@@ -1,3 +1,5 @@
+> **6 December 2026:** Use the clean source/build and downloads described in [SECURITY-CLEANUP.md](SECURITY-CLEANUP.md). Earlier archived server binaries were superseded.
+
 # BMSStats
 
 Current version: **1.2.4**. Source: `stats-plugin/` on the repository's `main` branch.
