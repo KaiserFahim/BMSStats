@@ -41,3 +41,7 @@ If the dependencies are already cached, `mvn -o package` builds offline. Output:
 4. Run `bmsstats now` from console to send a fresh export; use `bmsstats status` to check the result. Players need `bmsstats.admin` for the in-game command.
 
 `bmsstats reload` reloads configuration; it does not load a replacement JAR. BMSStats exports statistics read-only and does not reset player data.
+
+## Automated clean builds
+
+See [BUILD-AND-SCAN.md](BUILD-AND-SCAN.md) for GitHub Actions, the same local build/check command, aj-compatible JavaScript detection, deep LMX checks and verified release artifacts.
